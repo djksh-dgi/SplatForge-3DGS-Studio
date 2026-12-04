@@ -1,0 +1,25 @@
+{
+  "name": "splatforge-3dgs-studio",
+  "version": "1.0.0",
+  "description": "Zero-dependency local desktop studio for 3D Gaussian Splatting (COLMAP + Brush Vulkan/wgpu) with Apple-grade UI, real-time WebGL2 splat renderer, batch ablation queues, and report generation.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node studio/server.mjs",
+    "studio": "node studio/launch.mjs"
+  },
+  "keywords": [
+    "3d-gaussian-splatting",
+    "3dgs",
+    "colmap",
+    "brush",
+    "vulkan",
+    "amd-gpu",
+    "webgl2",
+    "photogrammetry",
+    "splatforge"
+  ]
+}
