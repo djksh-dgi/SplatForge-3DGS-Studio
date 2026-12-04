@@ -3684,6 +3684,33 @@ html[data-theme="dark"] .stage-ambient-aura {
   border-bottom: none;
 }
 
+/* First-Time Missing Engine Guidance Banner */
+.setup-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 9px 18px;
+  background: var(--warn-soft);
+  border-bottom: 1px solid var(--warn-border);
+  font-size: 12.5px;
+  color: var(--ink);
+  flex-shrink: 0;
+  animation: appleCardRise 260ms var(--ease-apple);
+}
+.setup-banner-lead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.setup-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
 /* Responsive Breakpoints (Apple Spec Aligned) */
 @media (max-width: 1240px) {
   .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }

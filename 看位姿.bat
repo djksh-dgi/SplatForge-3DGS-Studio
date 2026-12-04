@@ -5,7 +5,8 @@ rem  shows the sparse point cloud and the camera poses (frustums).
 rem  Only lists folders that actually contain a reconstruction.
 rem ===================================================================
 setlocal
-set "COLMAP_HOME=D:\3DGS\tools\colmap"
+for %%I in ("%~dp0.") do set "ROOT=%%~fI"
+set "COLMAP_HOME=%ROOT%\tools\colmap"
 set "SCENE=%~1"
 
 if not exist "%COLMAP_HOME%\bin\colmap.exe" (
@@ -18,7 +19,7 @@ if not "%SCENE%"=="" goto run
 
 echo.
 echo Scenes with a finished reconstruction:
-for /d %%d in ("D:\3DGS\data\*") do if exist "%%~fd\sparse\0" echo    %%~nxd
+for /d %%d in ("%ROOT%\data\*") do if exist "%%~fd\sparse\0" echo    %%~nxd
 echo.
 set /p "SCENE=Type the scene name and press Enter: "
 
@@ -29,13 +30,13 @@ if "%SCENE%"=="" (
 )
 
 :run
-set "PROJ=D:\3DGS\data\%SCENE%"
+set "PROJ=%ROOT%\data\%SCENE%"
 if not exist "%PROJ%\sparse\0" (
   echo.
   echo [ERROR] No reconstruction found for "%SCENE%".
   echo.
   echo Folders that DO have one:
-  for /d %%d in ("D:\3DGS\data\*") do if exist "%%~fd\sparse\0" echo    %%~nxd
+  for /d %%d in ("%ROOT%\data\*") do if exist "%%~fd\sparse\0" echo    %%~nxd
   echo.
   echo If the folder only has raw photos, run the rebuild step first.
   echo Otherwise check that you typed the name correctly.

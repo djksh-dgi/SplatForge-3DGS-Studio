@@ -1,6 +1,6 @@
 @echo off
 setlocal
-set "ROOT=D:\3DGS"
+for %%I in ("%~dp0..") do set "ROOT=%%~fI"
 set "SCENE=%~1"
 set "STEPS=%~2"
 

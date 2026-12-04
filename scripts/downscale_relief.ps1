@@ -3,8 +3,9 @@
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Drawing
 
-$src = 'D:\3DGS\_downloads\relief_raw\images'
-$dst = 'D:\3DGS\data\relief_small\images'
+$projectRoot = Split-Path -Parent $PSScriptRoot
+$src = Join-Path $projectRoot '_downloads\relief_raw\images'
+$dst = Join-Path $projectRoot 'data\relief_small\images'
 $maxEdge = 1600
 
 if (-not (Test-Path $dst)) { New-Item -ItemType Directory -Force -Path $dst | Out-Null }

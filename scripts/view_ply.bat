@@ -1,6 +1,7 @@
 @echo off
 setlocal
-set "BRUSH=D:\3DGS\tools\brush\brush_app.exe"
+for %%I in ("%~dp0..") do set "ROOT=%%~fI"
+set "BRUSH=%ROOT%\tools\brush\brush_app.exe"
 
 rem Usage 1: view_ply.bat <file.ply>
 rem Usage 2: drag a .ply file onto this .bat in Explorer
@@ -10,7 +11,7 @@ if "%~1"=="" (
   echo Tip: you can also drag a .ply file onto this .bat.
   echo.
   echo Available results:
-  dir /b /s "D:\3DGS\output\*.ply" 2>nul
+  dir /b /s "%ROOT%\output\*.ply" 2>nul
   exit /b 1
 )
 

@@ -35,6 +35,25 @@ const BRING_TO_FRONT_PS1 = path.join(__dirname, 'lib', 'bringToFront.ps1');
 
 const PORT = Number(process.env.STUDIO_PORT || 3847);
 
+let detectedGpuName = 'Vulkan GPU';
+execFile(
+  'powershell.exe',
+  [
+    '-NoProfile',
+    '-Command',
+    "(Get-CimInstance Win32_VideoController -ErrorAction SilentlyContinue | Where-Object { $_.Name -and $_.Name -notmatch 'Basic Display|Virtual|Remote' } | Select-Object -ExpandProperty Name) -join '|'",
+  ],
+  { windowsHide: true, timeout: 5000 },
+  (err, stdout) => {
+    if (err || !stdout) return;
+    const names = stdout.trim().split('|').map((s) => s.trim()).filter(Boolean);
+    if (names.length === 0) return;
+    // Prefer discrete GPU (RTX/GTX/RX/Arc) over integrated graphics when multiple exist
+    const discrete = names.find((n) => /RTX|GTX|Radeon RX|GeForce|Arc\s+[AB]/i.test(n));
+    detectedGpuName = discrete || names[0];
+  }
+);
+
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
@@ -516,7 +535,7 @@ async function startPipelineJob({ scene, mode, colmapConfig, brushConfig }) {
     splats: 0,
     itPerSec: 0,
     etaSec: null,
-    adapter: 'AMD Radeon RX 9070 · Vulkan',
+    adapter: `${detectedGpuName} · Vulkan`,
     datasetViews: null,
     colmapStats: null,
     evalHistory: [],
@@ -924,7 +943,8 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 200, {
         ok: true,
         rootDir: ROOT_DIR,
-        gpu: activeJob?.adapter || 'Vulkan GPU (Brush wgpu)',
+        gpu: activeJob?.adapter || `${detectedGpuName} · Vulkan`,
+        gpuShort: detectedGpuName.replace(/^AMD\s+|^NVIDIA\s+GeForce\s+/i, ''),
         cpu: os.cpus()[0]?.model || 'CPU',
         cpuThreads: os.cpus().length,
         ramTotalBytes: os.totalmem(),
@@ -1340,7 +1360,10 @@ const server = http.createServer(async (req, res) => {
       const body = await readJsonBody(req);
       const { scene, target = 'images' } = body;
       let folder = ROOT_DIR;
-      if (scene) {
+      if (target === 'tools') {
+        folder = path.join(ROOT_DIR, 'tools');
+        if (!fs.existsSync(folder)) fs.mkdirSync(folder, { recursive: true });
+      } else if (scene) {
         if (!isValidSceneName(scene)) return sendError(res, 400, '无效场景名');
         if (target === 'output') {
           folder = safeResolve(OUTPUT_DIR, scene);

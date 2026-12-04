@@ -3,7 +3,8 @@ param([string]$Scene)
 # Pre-flight check for a scene's photo folder.
 # Catches the mistakes that silently ruin a COLMAP run.
 
-$root = 'D:\3DGS\data'
+$projectRoot = Split-Path -Parent $PSScriptRoot
+$root = Join-Path $projectRoot 'data'
 if ([string]::IsNullOrWhiteSpace($Scene)) {
     Write-Output 'Usage: check_photos.ps1 -Scene <name>'
     exit 1

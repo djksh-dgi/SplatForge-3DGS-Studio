@@ -1,9 +1,10 @@
 ﻿param([string]$Name, [switch]$NoOpen)
 
-# Creates a new empty scene folder: D:\3DGS\data\<Name>\images
+# Creates a new empty scene folder: <project>\data\<Name>\images
 # Validates the name so it cannot break COLMAP.
 
-$root = 'D:\3DGS\data'
+$projectRoot = Split-Path -Parent $PSScriptRoot
+$root = Join-Path $projectRoot 'data'
 
 Write-Output ''
 Write-Output 'Existing scenes:'

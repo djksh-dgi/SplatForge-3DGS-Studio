@@ -4,7 +4,8 @@ $ProgressPreference = 'SilentlyContinue'
 
 $datasetId = 'alexmkwizu/colmap-testing-dataset'
 $mirror    = 'https://hf-mirror.com'
-$destRoot  = 'D:\3DGS\_downloads\relief_raw'
+$projectRoot = Split-Path -Parent $PSScriptRoot
+$destRoot  = Join-Path $projectRoot '_downloads\relief_raw'
 
 $tree  = Invoke-RestMethod -Uri "$mirror/api/datasets/$datasetId/tree/main?recursive=true"
 $files = $tree | Where-Object { $_.path -like 'relief/*' -and $_.type -eq 'file' }

@@ -7,7 +7,7 @@ rem    <= 60 photos -> exhaustive (most robust)
 rem    >  60 photos -> sequential + loop detection (much faster)
 rem ===================================================================
 setlocal
-set "ROOT=D:\3DGS"
+for %%I in ("%~dp0..") do set "ROOT=%%~fI"
 set "COLMAP=%ROOT%\tools\colmap\bin\colmap.exe"
 set "SCENE=%~1"
 set "MATCHER=%~2"

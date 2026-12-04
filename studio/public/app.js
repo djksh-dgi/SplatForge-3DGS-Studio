@@ -258,6 +258,8 @@ function closeModal(id) {
 // =====================================================================
 // System Health & SSE
 // =====================================================================
+let setupBannerDismissed = false;
+
 async function pollHealth() {
   try {
     const h = await api('/api/health');
@@ -265,8 +267,26 @@ async function pollHealth() {
     const ramUsedGb = ((h.ramTotalBytes - h.ramFreeBytes) / 1024 ** 3).toFixed(1);
     const ramTotalGb = (h.ramTotalBytes / 1024 ** 3).toFixed(1);
     const diskFreeGb = (h.diskFreeBytes / 1024 ** 3).toFixed(0);
+    const gpuShort = h.gpuShort || 'Vulkan GPU';
+    $('hwGpuLabel').textContent = `${gpuShort} · Vulkan`;
     $('hwRamLabel').textContent = `RAM ${ramUsedGb}/${ramTotalGb}G`;
-    $('hwPill').title = `GPU: ${h.gpu || 'Vulkan GPU'} | 内存: ${ramUsedGb}/${ramTotalGb} GB | 可用磁盘 ${diskFreeGb} GB`;
+    $('hwPill').title = `GPU: ${h.gpu || 'Vulkan GPU'} | CPU: ${h.cpu || 'CPU'} | 内存: ${ramUsedGb}/${ramTotalGb} GB | 可用磁盘 ${diskFreeGb} GB`;
+    if ($('specGpuName')) $('specGpuName').textContent = `${gpuShort} · Vulkan`;
+    if ($('specCpuThreads') && h.cpuThreads) $('specCpuThreads').textContent = `${h.cpuThreads} 线程`;
+    if ($('specRamGuard')) $('specRamGuard').textContent = `${ramTotalGb}GB · ≤4T`;
+
+    const missing = [];
+    if (h.colmapAvailable === false) missing.push('COLMAP (tools/colmap/bin/colmap.exe)');
+    if (h.brushAvailable === false) missing.push('Brush (tools/brush/brush_app.exe)');
+    const banner = $('setupBanner');
+    if (banner && !setupBannerDismissed) {
+      if (missing.length > 0) {
+        $('setupBannerText').textContent = `尚未检测到外部引擎：${missing.join('、')}。下载解压放入 tools/ 后即可开始重建（详见 README.md）。`;
+        banner.classList.remove('hidden');
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
   } catch {
     $('hwRamLabel').textContent = '服务连接中...';
   }
@@ -1924,6 +1944,11 @@ function bindEvents() {
     applyTheme(getThemeMode() === 'dark' ? 'light' : 'dark');
   });
   $('btnOpenRoot').addEventListener('click', () => openExplorer(null));
+  $('btnOpenToolsDir').addEventListener('click', () => openExplorer(null, 'tools'));
+  $('btnDismissSetupBanner').addEventListener('click', () => {
+    setupBannerDismissed = true;
+    $('setupBanner').classList.add('hidden');
+  });
   $('btnShutdownServer').addEventListener('click', async () => {
     const ok = await appleConfirm({
       eyebrow: 'Studio Server',

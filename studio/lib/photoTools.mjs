@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { execFile } from 'node:child_process';
 
@@ -296,9 +297,10 @@ export function inspectScenePhotos(sceneDir) {
     }
   }
   if (maxLongEdge > 2600) {
+    const ramGb = (os.totalmem() / 1024 ** 3).toFixed(1);
     notes.push({
       code: 'HIGH_RES_HINT',
-      message: `照片最大长边达 ${maxLongEdge}px，本机 15.1GB 内存跑 COLMAP 时可考虑先缩放到 1600px/1920px（或保持原图、COLMAP 线程锁定 4）。`,
+      message: `照片最大长边达 ${maxLongEdge}px，本机 ${ramGb}GB 内存跑 COLMAP 时可考虑先缩放到 1600px/1920px（或保持原图、COLMAP 线程锁定 4）。`,
     });
   }
 

@@ -79,7 +79,7 @@
 
         <div class="hw-pill" id="hwPill" title="本地硬件运行环境">
           <span class="hw-dot" aria-hidden="true"></span>
-          <span id="hwGpuLabel">RX 9070 · Vulkan</span>
+          <span id="hwGpuLabel">Vulkan GPU</span>
           <span class="hw-divider" aria-hidden="true"></span>
           <span id="hwRamLabel" class="mono">-- GB RAM</span>
         </div>
@@ -116,6 +116,22 @@
         </button>
       </div>
     </header>
+
+    <!-- First-Time Engine Setup Guidance Banner (Auto-shown only if tools/colmap or tools/brush is missing) -->
+    <div id="setupBanner" class="setup-banner hidden" role="status">
+      <div class="setup-banner-lead">
+        <span class="badge badge-warn">首次环境配置</span>
+        <span id="setupBannerText">检测到本地尚未放置外部重建引擎，请按 README 将 COLMAP / Brush 解压放入 tools/ 目录。</span>
+      </div>
+      <div class="setup-banner-actions">
+        <button id="btnOpenToolsDir" class="accent-btn-sm">打开 tools 目录</button>
+        <button id="btnDismissSetupBanner" class="icon-btn-xs" aria-label="暂忽略此提示">
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
 
     <!-- Main Body -->
     <div class="workspace-body">
@@ -159,12 +175,12 @@
               </div>
               <div>
                 <div class="guardrail-title">LOCAL SILICON</div>
-                <div class="guardrail-sub">Radeon RX 9070 · Vulkan</div>
+                <div id="specGpuName" class="guardrail-sub">Vulkan GPU · wgpu</div>
               </div>
             </div>
             <ul class="guardrail-list">
-              <li><span>显存规格</span><span class="mono">16 GB GDDR6</span></li>
-              <li><span>内存守护</span><span class="mono">15.1GB · ≤4T</span></li>
+              <li><span>CPU 线程</span><span id="specCpuThreads" class="mono">-- 线程</span></li>
+              <li><span>内存守护</span><span id="specRamGuard" class="mono">-- GB · ≤4T</span></li>
               <li><span>小场景峰值</span><span class="mono">&lt;40图 ≈10K 步</span></li>
             </ul>
           </div>
@@ -187,7 +203,7 @@
             </div>
             <span class="eyebrow-editorial">Spatial Reconstruction</span>
             <h2>SplatForge 3DGS Studio</h2>
-            <p class="editorial-lead">在 AMD Radeon RX 9070 上，以画廊般的从容完成照片体检、COLMAP 位姿求解、Brush 实时高斯训练与交互式空间渲染。</p>
+            <p class="editorial-lead">在本地 Vulkan GPU 上，以画廊般的从容完成照片体检、COLMAP 位姿求解、Brush 实时高斯训练与交互式空间渲染。</p>
             <button id="btnEmptyCreate" class="inverse-btn btn-lg">
               <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
