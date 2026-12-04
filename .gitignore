@@ -1,0 +1,42 @@
+# =====================================================================
+# SplatForge 3DGS Studio — .gitignore
+# Protects personal datasets, giant PLY outputs, and third-party tools
+# =====================================================================
+
+# User datasets & personal photos (keep empty directory placeholder)
+data/*
+!data/.gitkeep
+
+# Training outputs & large .ply point clouds
+output/*
+!output/.gitkeep
+
+# Third-party compiled binaries (COLMAP & Brush — see README.md)
+tools/*
+!tools/.gitkeep
+
+# Downloads, build caches & temp artifacts
+_downloads/
+_github_upload/
+target/
+scripts/target/
+studio/.thumb_cache/
+studio/studio.log
+
+# Private local notes
+HANDOFF.md
+
+# Common OS & binary noise
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.db
+*.db-shm
+*.db-wal
+*.ply
+*.zip
+*.7z
+*.tar.gz
+*.webm
+*.mp4
